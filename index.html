@@ -386,6 +386,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-
 
 /* bento extras */
 .desk{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.desk{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.desk{grid-template-columns:minmax(0,1fr)}.tile.s2{grid-column:span 1}.tile{min-height:0}}
+.desk>*{min-width:0}
 .tile.tb{background:var(--blue);color:var(--on-blue)}
 .tile.tb .mono,.tile.tb .mute{color:#ffffffcc}
 .tile.tb li::before{background:#fff}
@@ -410,6 +413,22 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-
 .mq i{font-style:normal;color:var(--blue)}
 .mq.rev span{color:color-mix(in srgb,var(--ink) 17%,transparent)}.mq.rev span:nth-child(even){color:var(--blue)}
 
+/* device hardening */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:clip}
+@media(hover:none){.dock button,.dock .dk{height:44px}}
+.dock kbd,.dock .jl{white-space:nowrap}
+@media(hover:none){.dock kbd{display:none}}
+.giant{font-size:clamp(1.7rem,12.4vw,11.1rem)}
+@media(max-width:440px){.tabs{display:flex;width:100%}.tab{flex:1 1 0;min-width:0;padding:9px 6px;font-size:.84rem}}
+@media(max-width:360px){.duo{grid-template-columns:minmax(0,1fr)}.phone{max-width:170px;margin-inline:auto}.sys{padding:18px}.wbody{padding:10px}.wbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.stg span{font-size:.46rem}}
+.jump{max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow:auto;overscroll-behavior:contain}
+.dock{bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));max-width:calc(100vw - 24px)}
+.jump{bottom:calc(max(16px,calc(env(safe-area-inset-bottom) + 8px)) + 60px)}
+.contact footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+@media(max-height:520px) and (orientation:landscape){.hdr{position:static}.dock{bottom:8px}.jump{bottom:60px;max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px)}}
+@media(max-width:400px){.dock .dk.cta span{display:none}.dock .dk.cta{padding:0 12px}.dock button{padding:0 10px}.dock .dk:not(.cta){padding:0 10px}}
+img{max-width:100%}
 /* dock v2 */
 .dock .dk{display:flex;align-items:center;gap:9px;height:38px;padding:0 14px;border-radius:99px;font:500 .9rem var(--body);color:var(--mute);text-decoration:none;transition:.2s}
 .dock .dk:hover,.dock .dk.on{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
@@ -463,10 +482,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-
     <div class="s-text">
       <div class="s-no"><b>System 01</b><span>Built and running</span></div>
       <h3>Factory Production System</h3>
-      <p class="for">Built for <b>HIC Industries</b></p>
-      <ul class="s-list"><li>Runs the whole work-order lifecycle, from order entry to dispatch, in one place.</li><li>Production rolls, packing lists, dispatch memos and inventory stay linked.</li><li>Multi-role logins with role-based access, hardened against CSRF and bad input.</li></ul>
-      <div class="s-metrics"><div><b>5</b><span>stages in one flow</span></div><div><b>Phone</b><span>friendly for the floor</span></div></div>
-      <ul class="chips"><li>Flask</li><li>SQLite</li><li>Gunicorn</li><li>Railway</li></ul>
+      <p class="for">Built for <b>a plastic film manufacturer</b></p>
+      <ul class="s-list"><li>Office staff enter customer orders, and each one becomes a work order that moves from planning to production to dispatch.</li><li>Operators log production rolls from their phones on the floor, and packing lists and dispatch memos are generated from that data.</li><li>Inventory updates at every step, a planner schedules jobs to cut trim waste and machine changeovers, and role-based logins control who can see and edit what.</li></ul>
+      <div class="s-metrics"><div><b>5</b><span>stages in one flow</span></div><div><b>130+</b><span>automated tests</span></div></div>
+      <ul class="chips"><li>Flask</li><li>SQLite</li><li>Gunicorn</li><li>Linux VPS</li></ul>
     </div>
     <div class="s-art"><div class="win"><div class="wbar"><i></i><i></i><i></i><span>factory / work orders</span></div><div class="wbody">
       <div class="pipe">
@@ -484,15 +503,15 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-
   <article class="sys" id="sys-2">
     <div class="s-text">
       <div class="s-no"><b>System 02</b><span>Built and running</span></div>
-      <h3>Sakan Tradelinks Tracker</h3>
-      <p class="for">Built for <b>a Mettler Toledo distributor</b></p>
-      <ul class="s-list"><li>Tracks clients, machines sold, and warranty and AMC end dates.</li><li>Follow-up reminders start 30 days before expiry, and nothing is sent to clients automatically.</li><li>Per-user logins, visit records with paper slip numbers, PDF invoices and a full activity log.</li></ul>
-      <div class="s-metrics"><div><b>30 days</b><span>reminder window</span></div><div><b>2021-26</b><span>sales sheets imported</span></div></div>
+      <h3>Service and Warranty Tracker</h3>
+      <p class="for">Built for <b>an industrial equipment distributor</b></p>
+      <ul class="s-list"><li>Keeps one record per client and every machine sold to them, with warranty and annual maintenance contract (AMC) end dates.</li><li>A reminders view flags contracts coming up for renewal, so the sales team knows who to follow up with and when. Nothing is sent to clients automatically.</li><li>Technicians log service visits against a paper slip number, invoices attach as PDFs, and every change is recorded in an activity log.</li></ul>
+      
       <ul class="chips"><li>Flask</li><li>nginx</li><li>Gunicorn</li><li>Ubuntu VPS</li></ul>
     </div>
-    <div class="s-art"><div class="win"><div class="wbar"><i></i><i></i><i></i><span>sakan / warranty and amc</span></div><div class="wbody">
+    <div class="s-art"><div class="win"><div class="wbar"><i></i><i></i><i></i><span>tracker / warranty and amc</span></div><div class="wbody">
       <div class="seg"><span>Warranty</span><span>AMC</span><span>Visits</span></div>
-      <div class="trow"><div class="ico2"><svg viewBox="0 0 24 24"><rect x="3" y="15" width="18" height="5" rx="1.5"/><path d="M6 15v-2h12v2M12 13V5M9 5h6"/></svg></div><div><div class="skel m"></div><div class="skel s"></div></div><span class="tag2 fill pulse">Due in 30 days</span></div>
+      <div class="trow"><div class="ico2"><svg viewBox="0 0 24 24"><rect x="3" y="15" width="18" height="5" rx="1.5"/><path d="M6 15v-2h12v2M12 13V5M9 5h6"/></svg></div><div><div class="skel m"></div><div class="skel s"></div></div><span class="tag2 fill pulse">Due soon</span></div>
       <div class="trow"><div class="ico2"><svg viewBox="0 0 24 24"><rect x="3" y="15" width="18" height="5" rx="1.5"/><path d="M6 15v-2h12v2M12 13V5M9 5h6"/></svg></div><div><div class="skel l"></div><div class="skel s"></div></div><span class="tag2">Follow up</span></div>
       <div class="trow"><div class="ico2"><svg viewBox="0 0 24 24"><rect x="3" y="15" width="18" height="5" rx="1.5"/><path d="M6 15v-2h12v2M12 13V5M9 5h6"/></svg></div><div><div class="skel m"></div><div class="skel s"></div></div><span class="tag2 mute">Active</span></div>
       <div class="act">Every change is written to the activity log</div>
@@ -502,8 +521,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-
     <div class="s-text">
       <div class="s-no"><b>System 03</b><span>Built and running</span></div>
       <h3>Paper Reel Inventory</h3>
-      <p class="for">Built for <b>Nagpur Carbon</b></p>
-      <ul class="s-list"><li>One QR sticker per paper reel, scanned once when it goes on the machine.</li><li>A phone app for the floor, a dashboard for the office, and separate tracking for reels sent to converters.</li><li>Hourly, daily and weekly backups, so the stock record is never lost.</li></ul>
+      <p class="for">Built for <b>a paper products manufacturer</b></p>
+      <ul class="s-list"><li>Every paper reel gets a printed QR sticker when it enters stock.</li><li>Floor staff scan the sticker on a phone when a reel goes onto the machine, which updates its status straight away: in stock, on machine or with a converter.</li><li>The office sees live stock on a dashboard and tracks reels sent out to converters, while backups run automatically every hour, day and week.</li></ul>
       <div class="s-metrics"><div><b>1 scan</b><span>per reel</span></div><div><b>60x40 mm</b><span>sticker</span></div></div>
       <ul class="chips"><li>Flask</li><li>QR labels</li><li>Mobile web</li><li>Backups</li></ul>
     </div>
@@ -543,18 +562,18 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-
     
       <article class="row" id="p-01">
         <div class="r-n">01</div>
-        <div class="r-main"><h3>Factory Production System</h3><p class="r-meta">Flask · Full stack / HIC Industries</p></div>
-        <div class="r-body"><p>Runs a factory&#x27;s whole work-order lifecycle: order entry, production rolls, packing lists, dispatch memos and inventory. Multi-role logins, phone-friendly screens, a production planner that cuts trim waste and changeovers, ledger-based inventory costing and a 130+ test suite.</p><ul class="chips"><li>Flask</li><li>SQLite</li><li>Gunicorn</li><li>Railway</li></ul></div>
+        <div class="r-main"><h3>Factory Production System</h3><p class="r-meta">Flask · Full stack / Plastic film manufacturer</p></div>
+        <div class="r-body"><p>Runs a factory&#x27;s whole work-order lifecycle. Office staff enter orders, operators log production rolls from their phones, and packing lists, dispatch memos and inventory update from that data. A planner cuts trim waste and changeovers, with role-based logins and a 130+ test suite.</p><ul class="chips"><li>Flask</li><li>SQLite</li><li>Gunicorn</li><li>Railway</li></ul></div>
       </article>
       <article class="row" id="p-02">
         <div class="r-n">02</div>
-        <div class="r-main"><h3>Sakan Tradelinks Tracker</h3><p class="r-meta">Flask · CRM / Mettler Toledo distributor</p></div>
-        <div class="r-body"><p>Tracks clients, machines sold, warranty and AMC end dates, with reminders starting 30 days out. Per-user logins, PDF uploads for invoices, visit logs and a full activity trail. Imports sales sheets from 2021 to 2026.</p><ul class="chips"><li>Flask</li><li>nginx</li><li>Gunicorn</li><li>Ubuntu VPS</li></ul></div>
+        <div class="r-main"><h3>Service and Warranty Tracker</h3><p class="r-meta">Flask · CRM / Industrial equipment distributor</p></div>
+        <div class="r-body"><p>Keeps a record of every client and machine sold, with warranty and AMC end dates. A reminders view flags renewals ahead of time so the sales team can follow up, and technicians log visits, attach invoices and leave an activity trail.</p><ul class="chips"><li>Flask</li><li>nginx</li><li>Gunicorn</li><li>Ubuntu VPS</li></ul></div>
       </article>
       <article class="row" id="p-03">
         <div class="r-n">03</div>
-        <div class="r-main"><h3>Paper Reel Inventory</h3><p class="r-meta">QR · Mobile + dashboard / Nagpur Carbon</p></div>
-        <div class="r-body"><p>One QR sticker per paper reel, scanned once when it goes on the machine. A phone app for the floor, an office dashboard, separate tracking for reels sent to converters, and automatic hourly, daily and weekly backups.</p><ul class="chips"><li>Flask</li><li>QR labels</li><li>Mobile web</li><li>Backups</li></ul></div>
+        <div class="r-main"><h3>Paper Reel Inventory</h3><p class="r-meta">QR · Mobile + dashboard / Paper products manufacturer</p></div>
+        <div class="r-body"><p>One QR sticker per paper reel, scanned when it goes on the machine. Floor staff use a phone, the office sees live stock on a dashboard, reels sent to converters are tracked separately, and backups run automatically every hour, day and week.</p><ul class="chips"><li>Flask</li><li>QR labels</li><li>Mobile web</li><li>Backups</li></ul></div>
       </article>
       <article class="row" id="p-04">
         <div class="r-n">04</div>
@@ -563,7 +582,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-
       </article>
       <article class="row" id="p-05">
         <div class="r-n">05</div>
-        <div class="r-main"><h3>RetailVision AI</h3><p class="r-meta">Vision-language model / Infocepts · June 2024</p></div>
+        <div class="r-main"><h3>RetailVision AI</h3><p class="r-meta">Vision-language model / AI internship · June 2024</p></div>
         <div class="r-body"><p>A fine-tuned vision-language model trained on a custom dataset to read images and video, and to check shelf planogram compliance for retail clients.</p><ul class="chips"><li>Python</li><li>PyTorch</li><li>VLM</li><li>Computer vision</li></ul></div>
       </article>
   </div>
@@ -668,9 +687,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-
 </main>
 
 <nav class="jump" id="jump" aria-label="Jump to a section" hidden>
-  <a href="#systems">Systems built <span>01</span></a><a href="#how">How I build <span>03</span></a><a href="#work">Work <span>04</span></a>
-  <a href="#about" data-tab="experience">Experience <span>05</span></a><a href="#about" data-tab="education">Education <span>05</span></a>
-  <a href="#toolkit">Toolkit <span>06</span></a><a href="#floor">Factory floor <span>07</span></a><a href="#contact">Contact <span>08</span></a>
+  <a href="#systems">Systems built <span>01</span></a><a href="#how">How I build <span>02</span></a><a href="#work">Work <span>03</span></a>
+  <a href="#about" data-tab="experience">Experience <span>04</span></a><a href="#about" data-tab="education">Education <span>04</span></a>
+  <a href="#toolkit">Toolkit <span>05</span></a><a href="#floor">Factory floor <span>06</span></a><a href="#contact">Contact <span>07</span></a>
 </nav>
 <div class="dock" role="toolbar" aria-label="Page controls">
   <button id="jumpbtn" type="button" aria-expanded="false" aria-controls="jump" aria-label="Jump to a section"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h6"/></svg><span class="jl">Jump</span><kbd>Ctrl K</kbd></button>
